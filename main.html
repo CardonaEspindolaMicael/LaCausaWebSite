@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Causa - Desarrollo Web y Software</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">La Causa</div>
+            <button class="mobile-menu-btn">☰</button>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>La Causa</h1>
+            <p>Soluciones Tecnológicas Innovadoras para tu Empresa</p>
+            <a href="#contacto" class="cta-button">Solicita una Cotización</a>
+        </div>
+    </section>
+
+    <!-- Quiénes Somos Section -->
+    <section id="nosotros">
+        <h2 class="section-title">Quiénes Somos</h2>
+        <div class="content-box">
+            <p>La Causa es una empresa boliviana dedicada al desarrollo de software y soluciones tecnológicas innovadoras. Somos un equipo de profesionales apasionados por la tecnología, comprometidos con la transformación digital de las empresas bolivianas.</p>
+            <p>Contamos con experiencia en el desarrollo de sistemas personalizados, aplicaciones web y soluciones empresariales que optimizan los procesos de nuestros clientes. Nuestro enfoque está en entender las necesidades específicas de cada negocio para ofrecer soluciones a medida que impulsen su crecimiento y competitividad en el mercado.</p>
+            <p>Trabajamos con tecnologías de vanguardia y metodologías ágiles para garantizar productos de alta calidad que superen las expectativas de nuestros clientes.</p>
+        </div>
+    </section>
+
+    <!-- Visión y Misión Section -->
+    <section style="background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem;">
+            <div class="content-box">
+                <h3>Nuestra Visión</h3>
+                <p>Ser la empresa líder en desarrollo de software en Bolivia, reconocida por nuestra innovación, calidad y compromiso con la transformación digital del país. Aspiramos a ser el socio tecnológico de confianza que impulsa el crecimiento y la modernización de las empresas bolivianas, contribuyendo al desarrollo tecnológico nacional y posicionando a Bolivia como un referente en soluciones de software en la región.</p>
+            </div>
+            <div class="content-box">
+                <h3>Nuestra Misión</h3>
+                <p>Desarrollar soluciones de software innovadoras y personalizadas que transformen la manera en que las empresas bolivianas operan y crecen. Nos comprometemos a ofrecer productos tecnológicos de alta calidad que optimicen procesos, aumenten la eficiencia y generen valor real para nuestros clientes. A través de la excelencia técnica, el servicio personalizado y la constante innovación, trabajamos para ser el motor de la transformación digital en Bolivia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos Desarrollados Section -->
+    <section class="projects" id="proyectos">
+        <h2 class="section-title">Proyectos Desarrollados</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-icon">🤖</div>
+                <h3>Diagramador Potenciado con IA</h3>
+                <p>Sistema inteligente de diagramación que utiliza inteligencia artificial para crear diagramas de flujo, organigramas y esquemas de forma automática. Optimiza el tiempo de trabajo y mejora la presentación visual de procesos empresariales complejos.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-icon">💊</div>
+                <h3>Sistemas de Información</h3>
+                <p>Solución integral para la gestión de farmacias que incluye control de inventario, facturación, vencimiento de productos, gestión de clientes y reportes detallados. Sistema diseñado para optimizar las operaciones diarias y mejorar el servicio al cliente.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-icon">⛽</div>
+                <h3>Sistemas ERP Empresariales</h3>
+                <p>Desarrollamos sistemas ERP personalizados para diversos sectores empresariales, incluyendo estaciones de servicio, comercio y distribución. Soluciones que integran todas las áreas operativas de la empresa en una plataforma unificada y eficiente.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem; color: #b0b0b0; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                <strong style="color: #667eea;">Nota:</strong> Por razones de confidencialidad y acuerdos de privacidad con nuestros clientes, no mostramos detalles específicos ni capturas de pantalla de los proyectos desarrollados. Cada solución es única y diseñada específicamente para las necesidades de cada empresa.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>¿Listo para iniciar tu proyecto?</h3>
+                <div class="contact-details">
+            
+                    <p><strong>Ubicación:</strong> Santa Cruz, Bolivia</p>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+                <input type="text" id="nombre" name="nombre" placeholder="Tu Nombre" required>
+                <input type="email" id="email" name="email" placeholder="Tu Email" required>
+                <input type="text" id="asunto" name="asunto" placeholder="Asunto" required>
+                <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu proyecto..." required></textarea>
+                <button type="submit" class="submit-button">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 La Causa. Todos los derechos reservados.</p>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
