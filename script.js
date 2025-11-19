@@ -1,4 +1,4 @@
-// script.js - Integración con EmailJS
+// script.js - Integración con EmailJS (CORREGIDO v2)
 
 // ========================================
 // Mobile menu toggle
@@ -35,11 +35,11 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // ========================================
 // CONFIGURACIÓN DE EMAILJS
 // ========================================
-// TODO: Completa estos dos valores restantes en EmailJS:
 const EMAILJS_CONFIG = {
-    publicKey: 'zXaUDkSuARycoZZxk',      // ✅ Ya configurado
-    serviceId: 'service_4u9jqnp',          // ⚠️ Obtener de EmailJS > Email Services
-    templateId: 'template_q042vca'         // ⚠️ Obtener de EmailJS > Email Templates
+    publicKey: 'zXaUDkSuARycoZZxk',           // ✅ Public Key
+    serviceId: 'service_4u9jqnp',             // ✅ Service ID
+    templateId_ToClient: 'template_q042vca',  // ✅ Template con precios para el cliente
+    templateId_ToAdmin: 'template_tyz9sxl'    // ✅ Template para recibir solicitud del cliente
 };
 
 // Inicializar EmailJS
@@ -77,36 +77,60 @@ async function handleSubmit(event) {
     };
     
     try {
-        // Enviar email usando EmailJS
-        const response = await emailjs.send(
+        console.log('📧 Iniciando envío de emails...', formData);
+        
+        // 1️⃣ Enviar email AL CLIENTE con la plantilla de precios
+        console.log('📤 Enviando precios al cliente:', formData.email);
+        const clientResponse = await emailjs.send(
             EMAILJS_CONFIG.serviceId,
-            EMAILJS_CONFIG.templateId,
-            formData
+            EMAILJS_CONFIG.templateId_ToClient,
+            {
+                email: formData.email,           // ⚠️ ESTE es el email del cliente
+                to_name: formData.nombre,
+                nombre: formData.nombre,
+                from_name: 'La Causa'
+            }
         );
         
-        if (response.status === 200) {
-            // Mostrar mensaje de éxito
-            mostrarNotificacion(
-                '¡Gracias por contactarnos! Hemos recibido tu mensaje y te responderemos pronto.',
-                'success'
-            );
-            form.reset();
-        } else {
-            throw new Error('Error en el envío');
-        }
+        console.log('✅ Email de precios enviado:', clientResponse);
+        
+        // 2️⃣ Enviar email AL ADMIN con los datos del cliente
+        console.log('📤 Enviando notificación al admin...');
+        const adminResponse = await emailjs.send(
+            EMAILJS_CONFIG.serviceId,
+            EMAILJS_CONFIG.templateId_ToAdmin,
+            {
+                to_email: 'cardonaespindolamicael@gmail.com',  // Email del admin
+                nombre: formData.nombre,
+                email: formData.email,
+                asunto: formData.asunto,
+                mensaje: formData.mensaje,
+                fecha: formData.fecha
+            }
+        );
+        
+        console.log('✅ Email al admin enviado:', adminResponse);
+        
+        // Mostrar mensaje de éxito
+        mostrarNotificacion(
+            `¡Gracias ${formData.nombre}! Hemos enviado nuestros precios a ${formData.email}. Revisa tu bandeja de entrada.`,
+            'success'
+        );
+        form.reset();
         
     } catch (error) {
-        console.error('Error al enviar:', error);
+        console.error('❌ Error al enviar:', error);
+        console.error('Detalles del error:', error.text || error.message);
         
         // Mostrar error
         mostrarNotificacion(
-            'Hubo un error al enviar el mensaje. Por favor, intenta nuevamente o escríbenos a micaelcardona@gmail.com',
+            'Hubo un error al enviar el mensaje. Por favor, intenta nuevamente o escríbenos a cardonaespindolamicael@gmail.com',
             'error'
         );
         
         // Fallback: ofrecer abrir cliente de correo
         if (confirm('¿Deseas abrir tu cliente de correo para enviar el mensaje?')) {
-            const mailtoLink = `mailto:micaelcardona@gmail.com?subject=${encodeURIComponent(formData.asunto)}&body=${encodeURIComponent(
+            const mailtoLink = `mailto:cardonaespindolamicael@gmail.com?subject=${encodeURIComponent(formData.asunto)}&body=${encodeURIComponent(
                 `Nombre: ${formData.nombre}\nEmail: ${formData.email}\n\nMensaje:\n${formData.mensaje}`
             )}`;
             window.location.href = mailtoLink;
