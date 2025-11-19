@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.DS_Store
+node_modules
+npm-debug.log
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.github
+.editorconfig
+README.md
+LICENSE
